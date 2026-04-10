@@ -1,0 +1,10 @@
+/Users/ermedi/IdeaProjects/Ronde_Couleurs_Taquin/src/main/java/com/taquin/Main.java
+/Users/ermedi/IdeaProjects/Ronde_Couleurs_Taquin/src/main/java/com/taquin/model/GameLogic.java
+/Users/ermedi/IdeaProjects/Ronde_Couleurs_Taquin/src/main/java/com/taquin/solver/AStarSolver.java
+/Users/ermedi/IdeaProjects/Ronde_Couleurs_Taquin/src/main/java/com/taquin/solver/Node.java
+/Users/ermedi/IdeaProjects/Ronde_Couleurs_Taquin/src/main/java/com/taquin/solver/RondeAStarSolver.java
+/Users/ermedi/IdeaProjects/Ronde_Couleurs_Taquin/src/main/java/com/taquin/api/ApiController.java
+/Users/ermedi/IdeaProjects/Ronde_Couleurs_Taquin/src/main/java/com/taquin/model/RondeBoard.java
+/Users/ermedi/IdeaProjects/Ronde_Couleurs_Taquin/src/main/java/com/taquin/model/Board.java
+/Users/ermedi/IdeaProjects/Ronde_Couleurs_Taquin/src/main/java/com/taquin/solver/RondeNode.java
+/Users/ermedi/IdeaProjects/Ronde_Couleurs_Taquin/src/main/java/com/taquin/model/RondeGameLogic.java

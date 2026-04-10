@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<!--
+  Structure HTML principale pour l'interface web de Puzzle Hub.
+  Contient la vue du Taquin et la vue de La Ronde des Couleurs.
+-->
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Puzzle Hub | Taquin & Ronde</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&family=Fredoka:wght@400;600&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <div class="glass-container">
+        <header>
+            <div class="top-nav">
+                <h1>Puzzle Hub</h1>
+                <button id="mode-toggle" class="mode-btn" title="Mode Enfant">🧒</button>
+            </div>
+            <div class="game-switcher">
+                <button id="switch-taquin" class="switch-btn active">Taquin</button>
+                <button id="switch-ronde" class="switch-btn">Ronde des Couleurs</button>
+            </div>
+        </header>
+
+        <main id="game-container">
+            <div id="taquin-view" class="game-view">
+                <div id="game-board" class="board">
+                    <!-- Les tuiles serán générées par JS -->
+                </div>
+                <div id="taquin-controls" class="controls">
+                    <button id="shuffle-btn" class="btn primary">Nouveau Jeu</button>
+                    <button id="solve-btn" class="btn secondary">Résoudre (A*)</button>
+                </div>
+                <div id="step-controls" class="controls hidden">
+                    <button id="prev-step-btn" class="btn secondary">Précédent</button>
+                    <button id="next-step-btn" class="btn primary">Suivant</button>
+                    <button id="auto-solve-btn" class="btn secondary">Automatique</button>
+                </div>
+            </div>
+
+            <!-- Vue Ronde des Couleurs -->
+            <div id="ronde-view" class="game-view hidden">
+                <div id="ronde-board" class="ronde-container">
+                    <!-- Les bases circulaires seront générées par JS -->
+                </div>
+                <div class="difficulty-picker">
+                    <button class="diff-btn" data-bases="4">Facile (4)</button>
+                    <button class="diff-btn" data-bases="5">Moyen (5)</button>
+                    <button class="diff-btn" data-bases="6">Difficile (6)</button>
+                </div>
+                <div id="ronde-controls" class="controls">
+                    <button id="ronde-reset-btn" class="btn primary">Réinitialiser</button>
+                    <button id="ronde-shuffle-btn" class="btn secondary">Mélanger</button>
+                    <button id="ronde-solve-btn" class="btn secondary">Résoudre (A*)</button>
+                </div>
+                <div id="ronde-step-controls" class="controls hidden">
+                    <button id="ronde-prev-step-btn" class="btn secondary">Précédent</button>
+                    <button id="ronde-next-step-btn" class="btn primary">Suivant</button>
+                    <button id="ronde-auto-solve-btn" class="btn secondary">Automatique</button>
+                </div>
+            </div>
+        </main>
+
+        <div id="status" class="status-msg">Sélectionnez un jeu</div>
+
+        <div id="stats" class="stats-panel">
+            <div class="stat-item">Mouvements : <span id="move-count">0</span></div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>

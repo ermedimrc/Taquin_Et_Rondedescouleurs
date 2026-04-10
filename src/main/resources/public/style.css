@@ -1,0 +1,449 @@
+/**
+ * Styles globaux pour l'application Puzzle Hub.
+ * Définit les variables CSS, le thème sombre 'glassmorphism' et la responsivité.
+ */
+:root {
+    --primary: #6366f1;
+    --primary-hover: #4f46e5;
+    --secondary: #ec4899;
+    --secondary-hover: #db2777;
+    --bg-gradient: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+    --glass-bg: rgba(255, 255, 255, 0.05);
+    --glass-border: rgba(255, 255, 255, 0.1);
+    --text: #f8fafc;
+    --tile-bg: rgba(255, 255, 255, 0.1);
+    --tile-empty: rgba(0, 0, 0, 0.2);
+    --font-main: 'Outfit', sans-serif;
+}
+
+.kids-mode {
+    --primary: #ff6b6b;
+    --primary-hover: #fa5252;
+    --secondary: #4dabf7;
+    --secondary-hover: #339af0;
+    --bg-gradient: linear-gradient(135deg, #a5d8ff 0%, #e7f5ff 100%);
+    --glass-bg: rgba(255, 255, 255, 0.7);
+    --glass-border: rgba(255, 255, 255, 0.5);
+    --text: #2c3e50;
+    --tile-bg: #fff;
+    --tile-empty: #e9ecef;
+    --font-main: 'Fredoka', sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: var(--font-main);
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: var(--bg-gradient);
+    color: var(--text);
+    overflow: hidden;
+}
+
+.glass-container {
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--glass-border);
+    border-radius: 24px;
+    padding: 2rem;
+    width: 95%;
+    max-width: 600px;
+    text-align: center;
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+    animation: fadeIn 0.8s ease-out;
+}
+
+header h1 {
+    font-weight: 600;
+    font-size: 2.2rem;
+    margin-bottom: 0px;
+    letter-spacing: -0.5px;
+    background: linear-gradient(to right, #fff, #a5b4fc);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.kids-mode header h1 {
+    background: linear-gradient(to right, #ff6b6b, #f06595);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.top-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+}
+
+.mode-btn {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: 50%;
+    width: 45px;
+    height: 45px;
+    font-size: 1.5rem;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.mode-btn:hover {
+    transform: scale(1.1) rotate(15deg);
+}
+
+.game-switcher {
+    display: flex;
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 12px;
+    padding: 4px;
+    margin-bottom: 2rem;
+}
+
+.switch-btn {
+    flex: 1;
+    padding: 0.6rem;
+    border: none;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--text);
+    cursor: pointer;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    opacity: 0.6;
+}
+
+.switch-btn.active {
+    background: var(--primary);
+    opacity: 1;
+    box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
+}
+
+.game-view {
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.game-view.hidden {
+    display: none;
+    opacity: 0;
+    transform: scale(0.95);
+}
+
+/* Taquin Specific */
+.board {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-gap: 12px;
+    background: rgba(0, 0, 0, 0.2);
+    padding: 12px;
+    border-radius: 16px;
+    margin-bottom: 2rem;
+    aspect-ratio: 1/1;
+}
+
+.tile {
+    background: var(--tile-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.5rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    user-select: none;
+    position: relative;
+}
+
+.tile-emoji {
+    font-size: 2.2rem;
+}
+
+.tile-number {
+    position: absolute;
+    bottom: 5px;
+    right: 8px;
+    font-size: 0.8rem;
+    opacity: 0.7;
+    background: rgba(255, 255, 255, 0.8);
+    color: #000;
+    padding: 2px 5px;
+    border-radius: 4px;
+    line-height: 1;
+}
+
+.kids-mode .tile-number {
+    background: #fff;
+    border: 1px solid #ddd;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.tile:hover:not(.empty) {
+    background: var(--primary);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(99, 102, 241, 0.4);
+}
+
+.tile.empty {
+    background: var(--tile-empty);
+    cursor: default;
+}
+
+/* Ronde Specific */
+.ronde-container {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1/1;
+    background: rgba(0, 0, 0, 0.1);
+    border-radius: 50%;
+    margin-bottom: 2rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.base {
+    position: absolute;
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    border: 3px solid rgba(255, 255, 255, 0.05);
+    background: rgba(255, 255, 255, 0.05);
+    display: flex;
+    flex-direction: column-reverse;
+    /* Stack from bottom */
+    align-items: center;
+    padding: 10px;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+/* Base color indicators */
+.base.color-target-0 {
+    border-color: rgba(239, 68, 68, 0.3);
+    box-shadow: inset 0 0 10px rgba(239, 68, 68, 0.1);
+}
+
+.base.color-target-1 {
+    border-color: rgba(59, 130, 246, 0.3);
+    box-shadow: inset 0 0 10px rgba(59, 130, 246, 0.1);
+}
+
+.base.color-target-2 {
+    border-color: rgba(16, 185, 129, 0.3);
+    box-shadow: inset 0 0 10px rgba(16, 185, 129, 0.1);
+}
+
+.base.color-target-3 {
+    border-color: rgba(245, 158, 11, 0.3);
+    box-shadow: inset 0 0 10px rgba(245, 158, 11, 0.1);
+}
+
+.base.color-target-4 {
+    border-color: rgba(139, 92, 246, 0.3);
+    box-shadow: inset 0 0 10px rgba(139, 92, 246, 0.1);
+}
+
+.base.color-target-5 {
+    border-color: rgba(236, 72, 153, 0.3);
+    box-shadow: inset 0 0 10px rgba(236, 72, 153, 0.1);
+}
+
+.base.active {
+    border-width: 4px;
+    border-color: var(--primary);
+    box-shadow: 0 0 20px var(--primary);
+}
+
+.kids-mode .base {
+    background: #fff;
+    border-width: 4px;
+}
+
+.brick {
+    width: 40px;
+    height: 12px;
+    border-radius: 4px;
+    margin: 2px 0;
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    cursor: pointer;
+}
+
+.brick.selected {
+    outline: 2px solid white;
+    outline-offset: 2px;
+    transform: scale(1.1);
+    z-index: 10;
+}
+
+.kids-mode .brick {
+    height: 18px;
+    border-radius: 10px;
+}
+
+.kids-mode .tile {
+    font-size: 2.5rem;
+    border-radius: 20px;
+    border-width: 3px;
+}
+
+.difficulty-picker {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+    justify-content: center;
+}
+
+.diff-btn {
+    padding: 0.4rem 0.8rem;
+    border: 1px solid var(--glass-border);
+    background: transparent;
+    color: var(--text);
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 0.8rem;
+    transition: all 0.2s;
+}
+
+.diff-btn.active {
+    background: var(--secondary);
+    border-color: var(--secondary);
+}
+
+/* Common Controls */
+.controls {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.btn {
+    flex: 1;
+    padding: 0.8rem;
+    border: none;
+    border-radius: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.btn.primary {
+    background: var(--primary);
+    color: white;
+}
+
+.btn.primary:hover:not(:disabled) {
+    background: var(--primary-hover);
+    transform: scale(1.02);
+}
+
+.btn.secondary {
+    background: transparent;
+    border: 1px solid var(--glass-border);
+    color: white;
+}
+
+.btn.secondary:hover:not(:disabled) {
+    background: var(--glass-bg);
+}
+
+.btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.status-msg {
+    font-size: 1rem;
+    font-weight: 500;
+    opacity: 0.8;
+    margin-bottom: 1rem;
+    height: 1.5rem;
+    color: #a5b4fc;
+}
+
+.stats-panel {
+    border-top: 1px solid var(--glass-border);
+    padding-top: 1rem;
+    opacity: 0.6;
+    font-size: 0.9rem;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes solvePulse {
+    0% {
+        filter: brightness(1);
+    }
+
+    50% {
+        filter: brightness(1.3);
+    }
+
+    100% {
+        filter: brightness(1);
+    }
+}
+
+.solving .tile:not(.empty) {
+    animation: solvePulse 0.5s infinite;
+}
+
+/* Color palettes for bricks */
+.color-0 {
+    background: #ef4444;
+    box-shadow: 0 0 10px rgba(239, 68, 68, 0.4);
+}
+
+/* Red */
+.color-1 {
+    background: #3b82f6;
+    box-shadow: 0 0 10px rgba(59, 130, 246, 0.4);
+}
+
+/* Blue */
+.color-2 {
+    background: #10b981;
+    box-shadow: 0 0 10px rgba(16, 185, 129, 0.4);
+}
+
+/* Green */
+.color-3 {
+    background: #f59e0b;
+    box-shadow: 0 0 10px rgba(245, 158, 11, 0.4);
+}
+
+/* Orange */
+.color-4 {
+    background: #8b5cf6;
+    box-shadow: 0 0 10px rgba(139, 92, 246, 0.4);
+}
+
+/* Purple */
+.color-5 {
+    background: #ec4899;
+    box-shadow: 0 0 10px rgba(236, 72, 153, 0.4);
+}
